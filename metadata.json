@@ -1,0 +1,6 @@
+{
+  "name": "SablonKasir — POS UMKM Kaos & Sablon",
+  "description": "Aplikasi kasir (POS) lengkap untuk UMKM baju kaos sablon dengan pilihan warna, jenis kaos, custom desain sablon, stok keluar-masuk otomatis, dan laporan keuangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

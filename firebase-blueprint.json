@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Profil toko UMKM dan daftar tarif harga kaos/sablon yang dikelola oleh Admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "receiptFooter": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "sablonTypes": {
+          "type": "array",
+          "description": "Maksimal 20 opsi jenis sablon."
+        },
+        "printSizes": {
+          "type": "array",
+          "description": "Maksimal 20 opsi ukuran sablon DTF (Logo, A5, A4, A3, A2)."
+        },
+        "designFees": {
+          "type": "array",
+          "description": "Maksimal 15 opsi jasa desain custom."
+        },
+        "sizeSurcharges": {
+          "type": "object",
+          "description": "Tambahan harga jual per ukuran kaos."
+        },
+        "priceTiers": {
+          "type": "array",
+          "description": "Maksimal 10 tingkat harga (Eceran, Reseller, Grosir)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "phone",
+        "address",
+        "receiptFooter",
+        "sablonTypes",
+        "printSizes",
+        "designFees",
+        "sizeSurcharges",
+        "priceTiers",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Daftar pengguna toko (Admin & Kasir) yang dikelola oleh pemilik/Admin toko.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "kasir"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "displayName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "MemberBinding": {
+      "title": "MemberBinding",
+      "description": "Pemetaan akun Google (UID) ke entri StaffMember untuk validasi hak akses RBAC.",
+      "type": "object",
+      "properties": {
+        "memberUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "staffId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["memberUid", "ownerId", "staffId", "email", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Varian jenis kaos dan warna dengan harga dasar serta stok per ukuran.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "skuPrefix": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "shirtType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "colorName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "colorHex": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "colorSurcharge": { "type": "number" },
+        "basePrice": { "type": "number" },
+        "baseCost": { "type": "number" },
+        "stockBySize": { "type": "object" },
+        "lowStockThreshold": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "skuPrefix", "shirtType", "colorName", "colorHex",
+        "colorSurcharge", "basePrice", "baseCost", "stockBySize",
+        "lowStockThreshold", "isActive", "createdAt", "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Transaksi penjualan kasir beserta detail sablon DTF, HPP, dan status produksi.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNo": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerPhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "items": { "type": "array" },
+        "priceTier": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "grossProfit": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "qris", "transfer", "ewallet"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "dp"] },
+        "amountPaid": { "type": "number" },
+        "changeAmount": { "type": "number" },
+        "productionStatus": { "type": "string", "enum": ["antrian", "proses", "selesai", "diambil", "batal"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "invoiceNo", "customerName", "customerPhone", "items",
+        "priceTier", "subtotal", "discountAmount", "totalAmount", "totalCost",
+        "grossProfit", "paymentMethod", "paymentStatus", "amountPaid",
+        "changeAmount", "productionStatus", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Riwayat keluar masuk barang kaos (otomatis dari penjualan maupun restock/manual).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "size": { "type": "string", "enum": ["S", "M", "L", "XL", "XXL", "3XL"] },
+        "type": { "type": "string", "enum": ["in", "out", "adjustment"] },
+        "reason": { "type": "string", "enum": ["restock", "sale", "damaged", "return_supplier", "opname"] },
+        "quantity": { "type": "number" },
+        "delta": { "type": "number" },
+        "stockAfter": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "supplierName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "referenceNo": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "productId", "productLabel", "size", "type", "reason",
+        "quantity", "delta", "stockAfter", "unitCost", "totalValue",
+        "supplierName", "referenceNo", "notes", "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Catatan biaya operasional dan pembelian bahan untuk laporan laba bersih otomatis.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["bahan_baku", "tinta_sablon", "listrik_air", "gaji_upah", "kemasan", "sewa", "promosi", "lainnya"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "qris", "transfer", "ewallet"] },
+        "referenceNo": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "category", "description", "amount",
+        "paymentMethod", "referenceNo", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/storeSettings/{ownerId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Konfigurasi profil toko dan tarif harga kaos/DTF."
+    },
+    "/staffMembers/{staffId}": {
+      "schema": { "$ref": "StaffMember" },
+      "description": "Daftar user Admin dan Kasir yang diizinkan mengakses toko."
+    },
+    "/memberBindings/{memberUid}": {
+      "schema": { "$ref": "MemberBinding" },
+      "description": "Binding UID pengguna Google ke entri staffMembers aktif."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Katalog jenis kaos, warna, harga dasar, dan stok per ukuran."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "Transaction" },
+      "description": "Riwayat transaksi penjualan kasir dan sablon DTF."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "StockMovement" },
+      "description": "Buku besar keluar-masuk stok kaos otomatis dan manual."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "Expense" },
+      "description": "Catatan pengeluaran operasional toko (khusus Admin)."
+    }
+  }
+}
